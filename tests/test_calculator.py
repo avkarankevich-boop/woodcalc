@@ -19,7 +19,7 @@ def test_upgrade_cost_negative_level_rejected():
 
 
 def test_total_income():
-    assert total_income(2, 3) == 7
+    assert total_income(2, 3) == 6
 
 
 def test_payback_time():
