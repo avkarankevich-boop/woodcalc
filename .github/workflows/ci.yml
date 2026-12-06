@@ -1,0 +1,29 @@
+name: CI
+
+# Триггер: запуск при каждом push и при создании Pull Request в ветку main
+on:
+  push:
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    # Официальный базовый Docker-образ языка Python
+    container:
+      image: python:3.12
+
+    steps:
+      - name: Получение исходного кода
+        uses: actions/checkout@v4
+
+      - name: 1. Установка зависимостей
+        run: |
+          pip install poetry
+          poetry install
+
+      - name: 2. Сборка
+        run: poetry build
+
+      - name: 3. Тестирование
+        run: poetry run pytest -v
